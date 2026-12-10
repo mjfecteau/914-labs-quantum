@@ -11,8 +11,9 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
-      - run: node --test tests/core.mjs
+      - run: node --test tests/core.mjs tests/measurement.mjs
       - run: npx tsc --noEmit
+      - run: python3 -m unittest discover -s scripts/tests -v
       - run: npm ci
         working-directory: accounts
       - run: npm test && npx tsc --noEmit && npm run build && npm run worker:check

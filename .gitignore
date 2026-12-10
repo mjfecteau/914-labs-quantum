@@ -49,3 +49,7 @@ yarn-error.log*
 /usability-results/
 
 /node_modules
+
+# Local Python runner bytecode
+**/__pycache__/
+*.pyc
