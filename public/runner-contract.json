@@ -1,0 +1,17 @@
+{
+  "target": "example.com",
+  "tool": "SSLyze",
+  "toolVersion": "<version actually used>",
+  "observedAt": "2026-12-07T12:00:00Z",
+  "findings": [
+    {
+      "title": "<measured finding>",
+      "priority": "Review",
+      "evidence": "<exact tool observation and scope>",
+      "action": "<proposed remediation and retest>"
+    }
+  ],
+  "limitations": [
+    "<checks not run, errors, incomplete handshakes>"
+  ]
+}

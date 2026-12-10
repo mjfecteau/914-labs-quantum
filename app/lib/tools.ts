@@ -1,0 +1,20 @@
+export const tools = [
+ {name:'SSLyze',category:'Target diagnostics',url:'https://github.com/nabla-c0d3/sslyze',description:'Certificate, TLS configuration and cipher-suite assessment. Run in the diagnostic runner and import measured findings.',status:'External runner'},
+ {name:'testssl.sh',category:'Target diagnostics',url:'https://github.com/testssl/testssl.sh',description:'Command-line TLS protocol, cipher and cryptographic configuration checks.',status:'External runner'},
+ {name:'CycloneDX',category:'C-BOM',url:'https://github.com/CycloneDX/specification',description:'Open format used by the C-BOM import and export in this workspace.',status:'Integrated format'},
+ {name:'noble post-quantum',category:'Lattice lab',url:'https://github.com/paulmillr/noble-post-quantum',description:'ML-KEM-768 powers the browser-only learning lab. Private keys and messages remain in your browser.',status:'Integrated library'},
+ {name:'OpenSSL',category:'Cryptographic implementation',url:'https://github.com/openssl/openssl',description:'ML-KEM support in the 3.5 series and later. Use current supported releases for native applications and protocol testing.',status:'Repository'},
+ {name:'Botan',category:'Cryptographic implementation',url:'https://github.com/randombit/botan',description:'C++ cryptographic library with ML-KEM and supported hybrid TLS examples.',status:'Repository'},
+ {name:'Bouncy Castle',category:'Cryptographic implementation',url:'https://github.com/bcgit/bc-java',description:'Java cryptographic APIs with ML-KEM, ML-DSA and SLH-DSA implementations.',status:'Repository'},
+ {name:'Open Quantum Safe',category:'Research',url:'https://github.com/open-quantum-safe/liboqs',description:'Research and prototyping library. The project does not recommend using it to protect sensitive production data.',status:'Research'},
+ {name:'QSC',category:'Research',url:'https://github.com/QRCS-CORP/QSC',description:'C library published under QRCS-PREL for research/evaluation. Commercial or operational use requires a separate agreement.',status:'Restricted license'},
+ {name:'PQX',category:'Research',url:'https://github.com/DorianCoding/PQX',description:'Rust Kyber and X25519 key exchange. The project states it has not received a security audit.',status:'Unaudited research'},
+ {name:'NIST ACVP-Server',category:'Validation resources',url:'https://github.com/usnistgov/ACVP-Server',description:'NIST algorithm test generation and validation resources. Running tests does not confer NIST validation or certification.',status:'Repository'},
+ {name:'Bitcoin Core',category:'Cryptocurrency',url:'https://github.com/bitcoin/bitcoin',description:'Operate a Bitcoin node and verify Bitcoin data. No node is connected to this workspace.',status:'External tool'},
+ {name:'HWI',category:'Cryptocurrency',url:'https://github.com/bitcoin-core/HWI',description:'Bitcoin Hardware Wallet Interface. Signing remains outside this assessment application.',status:'External tool'},
+ {name:'ZAP',category:'Application security',url:'https://github.com/zaproxy/zaproxy',description:'Application security testing for explicitly authorized environments. Not run by the hosted baseline checker.',status:'External tool'},
+ {name:'Presidio',category:'PII discovery',url:'https://github.com/data-privacy-stack/presidio',description:'Detect and redact likely personal data. Results need review and do not guarantee complete discovery.',status:'External tool'},
+ {name:'OpenBao',category:'Key and secrets management',url:'https://github.com/openbao/openbao',description:'Manage access to secrets, certificates and keys. No production key store is connected.',status:'External tool'},
+ {name:'Cryptomator',category:'File protection',url:'https://github.com/cryptomator/cryptomator',description:'Client-side encryption for cloud-storage files. This is a separate application, not the Quantum Vault product.',status:'External tool'},
+
+];
