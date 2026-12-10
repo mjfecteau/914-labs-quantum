@@ -8,6 +8,13 @@
       "when": 1796638582336,
       "tag": "0000_good_mephisto",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796906658799,
+      "tag": "0001_quantum_accounts",
+      "breakpoints": true
     }
   ]
 }

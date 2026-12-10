@@ -1,0 +1,28 @@
+name = "914-quantum-accounts"
+main = "worker/index.mjs"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+APP_ORIGIN = "https://accounts.914labsquantum.com"
+OWNER_EMAIL = "owner@example.invalid"
+LEGACY_ORIGIN = "https://labs914-quantum.mfecteau.chatgpt.site"
+
+[[durable_objects.bindings]]
+name = "AUTH"
+class_name = "QuantumAuth"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["QuantumAuth"]
+
+[[rules]]
+type = "Text"
+globs = ["**/*.sql"]
+fallthrough = true

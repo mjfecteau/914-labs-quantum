@@ -1,0 +1,7 @@
+/node_modules
+/dist/
+/.wrangler/
+.dev.vars*
+/reports/
+
+/src/workspace.generated.css
