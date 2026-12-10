@@ -2,11 +2,11 @@
 
 Hosted tools: https://914labsquantum.com/tools. Developed by [914 Labs](https://914labs.dev/).
 
-The Bitcoin address inspector and browser-only ML-KEM learning demo now have examples, clear results, reset controls and phone layouts. The inspector exports JSON observations. Neither needs an account. The private assessment workspace remains owner protected.
+The Bitcoin address inspector and browser-only ML-KEM learning demo now have examples, clear results, reset controls and phone layouts. The inspector exports JSON observations. Neither needs an account. The private assessment workspace now uses independent, invite-only passkey accounts at https://accounts.914labsquantum.com/.
 
 Verification: 10 core tests, TypeScript checking, native Sites build and two Playwright desktop/phone flow tests passed. Browser checks include keyboard submit, invalid/stale input, real JSON download, ML-KEM round trip, contrast, overflow and no application data submissions or record writes. The live hosting platform issues its own Cloudflare challenge request; the browser test records this separately from tool requests. Hosted `/tools` returned 200; anonymous `/api/admin` returned 401 without records. The same two flows also passed against the deployed custom domain, including the visible 914 Labs developer credit. These checks do not constitute an independent security audit.
 
-This public export is based on hosted source commit `4a5538510deff0d5e95a6741d494fd2efb5e91ba`. It omits live hosting identity and private runtime data. The owner allowlist and matching test fixture are replaced with `owner@example.invalid`. Set your own reviewed owner configuration and Sites project identity before deployment; never remove authorization to bypass a sign-in prompt. Existing hosted authentication is preserved. Independent account onboarding remains separate work before broader customer release.
+This public export is based on hosted source commit `4a5538510deff0d5e95a6741d494fd2efb5e91ba`. It omits live hosting identity and private runtime data. The owner allowlist and matching test fixture are replaced with `owner@example.invalid`. Set your own reviewed owner configuration and Sites project identity before deployment; never remove authorization to bypass a sign-in prompt. The retained native owner route remains protected for continuity. New account onboarding uses the separate passkey gateway described in accounts/README.md.
 
 Use Node >=22.13, `npm ci`, then `npm run dev`. Run `node --experimental-strip-types --test tests/core.mjs`, `npx tsc --noEmit`, and `python tests/usability.py` against a loopback preview after installing `tests/requirements.txt` and Playwright Chromium. Local Vite development uses `hosting.example.json` for its DB binding. Sites publication requires your own `.openai/hosting.json` and `site-identity.json`; these live identity files are deliberately excluded.
 
@@ -20,7 +20,7 @@ Quantum Scan is a private assessment workspace with a public, original post-quan
 
 ## Working scope
 
-- Owner sign-in through the hosting platform; server-side owner authorization on every API operation; owner-scoped D1 records and same-origin mutations.
+- Independent invite-only passkeys, eight-hour hashed sessions, owner-managed invitations and revocation, per-account D1 records and same-origin mutations. The protected native owner route remains available for continuity.
 - Public DNS / HTTPS root-path observations and security-header review. Redirects are recorded and not followed; no arbitrary ports or paths.
 - Local source-text algorithm discovery. Source text stays in the browser; candidate metadata is saved only after user selection.
 - Cryptography Bill of Materials: manual entry, editing, import, CycloneDX 1.6 export.
