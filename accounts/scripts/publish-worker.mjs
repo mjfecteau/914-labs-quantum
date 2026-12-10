@@ -3,12 +3,15 @@ import {readFile,readdir,writeFile,mkdir} from 'node:fs/promises';import {join,r
 const config=await privateInput(),account=config.account,name='914-quantum-accounts';
 if(!/^[a-f0-9]{32}$/.test(account)||config.origin!=='https://accounts.914labsquantum.com')throw Error('Invalid deployment destination');
 const cf=(await readFile(join(homedir(),'.wrangler/config/default.toml'),'utf8')).match(/oauth_token\s*=\s*"([^"]+)"/)?.[1];if(!cf)throw Error('Existing Cloudflare account login required');
-const secrets={LEGACY_TOKEN:config.legacyToken,BRIDGE_SECRET:config.bridge,BOOTSTRAP_HASH:config.hash,BOOTSTRAP_EXPIRES:String(config.expires)};
+const requiredSecrets=['LEGACY_TOKEN','BRIDGE_SECRET','BOOTSTRAP_HASH','BOOTSTRAP_EXPIRES'];
+const secrets=config.preserveSecrets?{}:{LEGACY_TOKEN:config.legacyToken,BRIDGE_SECRET:config.bridge,BOOTSTRAP_HASH:config.hash,BOOTSTRAP_EXPIRES:String(config.expires)};
+if(!config.preserveSecrets&&requiredSecrets.some(k=>typeof secrets[k]!=='string'||!secrets[k]||secrets[k]==='undefined'))throw Error('Missing private initial-deployment secrets');
 const redact=text=>Object.values(secrets).concat(cf).reduce((s,v)=>v?s.replaceAll(v,'[redacted]'):s,text);
 async function api(path,{method='GET',body,token=cf,allow404=false}={}){const headers={Authorization:'Bearer '+token};if(body&&!(body instanceof FormData)){headers['Content-Type']='application/json';body=JSON.stringify(body);}const response=await fetch('https://api.cloudflare.com/client/v4'+path,{method,headers,body,signal:AbortSignal.timeout(60000)});const result=await response.json();if(allow404&&response.status===404)return null;if(!result.success)throw Error(redact(JSON.stringify(result.errors)));return result.result;}
 const base='/accounts/'+account+'/workers',script=base+'/scripts/'+name;
 const prior=await api(script+'/settings',{allow404:true});
 if(prior&&!prior.bindings?.some(b=>b.name==='AUTH'&&b.class_name==='QuantumAuth'))throw Error('A different Worker already occupies the chosen name; preserved.');
+if(config.preserveSecrets&&(!prior||requiredSecrets.some(name=>!prior.bindings?.some(b=>b.name===name&&b.type==='secret_text'))))throw Error('Cannot preserve missing deployment secrets');
 async function files(dir){const out=[];for(const entry of await readdir(dir,{withFileTypes:true})){const p=join(dir,entry.name);if(entry.isDirectory())out.push(...await files(p));else out.push(p);}return out;}
 const manifest={},byHash=new Map();for(const path of await files('dist')){const bytes=await readFile(path),hash=createHash('sha256').update(bytes).digest('hex').slice(0,32);manifest['/'+relative('dist',path)]={hash,size:bytes.length};byHash.set(hash,{path,bytes});}
 const session=await api(script+'/assets-upload-session',{method:'POST',body:{manifest}});let completion=session.jwt;
