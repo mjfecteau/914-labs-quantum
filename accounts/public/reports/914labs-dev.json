@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "914-assessment-1",
+  "target": "914labs.dev",
+  "tool": "914 verified TLS runner",
+  "toolVersion": "1.0.0",
+  "observedAt": "2026-12-10T16:22:41.000165Z",
+  "durationMs": 2158,
+  "probeEngine": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+  "addresses": [
+    "104.21.49.85",
+    "172.67.160.112",
+    "2606:4700:3037::6815:3155",
+    "2606:4700:3037::ac43:a070"
+  ],
+  "connectedAddress": "104.21.49.85",
+  "tls": [
+    {
+      "status": "observed",
+      "protocol": "TLSv1.2",
+      "cipher": "ECDHE-ECDSA-CHACHA20-POLY1305",
+      "group": null,
+      "peer_signature": "ecdsa_secp256r1_sha256",
+      "certificate_verified": true,
+      "error": null,
+      "requested_protocol": "tls1_2",
+      "requested_group": null
+    },
+    {
+      "status": "observed",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "group": "X25519MLKEM768",
+      "peer_signature": "ecdsa_secp256r1_sha256",
+      "certificate_verified": true,
+      "error": null,
+      "requested_protocol": "tls1_3",
+      "requested_group": null
+    },
+    {
+      "status": "observed",
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "group": "X25519MLKEM768",
+      "peer_signature": "ecdsa_secp256r1_sha256",
+      "certificate_verified": true,
+      "error": null,
+      "requested_protocol": "tls1_3",
+      "requested_group": "X25519MLKEM768"
+    }
+  ],
+  "certificate": {
+    "subject": "CN=914labs.dev",
+    "issuer": "C=US, O=Google Trust Services, CN=WE1",
+    "not_before": "Nov 30 09:48:46 2026 GMT",
+    "not_after": "Feb 28 10:48:42 2027 GMT",
+    "sha256_fingerprint": "F8:6B:A9:70:2B:E8:84:07:EE:48:28:29:39:4B:C5:B6:BE:F3:07:AD:82:04:04:99:78:FC:22:6F:C8:15:E8:0C",
+    "dns_names": [
+      "914labs.dev",
+      "www.914labs.dev",
+      "*.www.914labs.dev"
+    ],
+    "public_key_algorithm": "id-ecPublicKey",
+    "public_key_details": "(256 bit field, 128 bit security level)",
+    "curve": "prime256v1",
+    "signature_algorithm": "ecdsa-with-SHA256",
+    "chain_and_hostname_verified": true,
+    "revocation_checked": false
+  },
+  "http": {
+    "status": 200,
+    "headers": {
+      "strict-transport-security": "",
+      "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "camera=(), microphone=(), geolocation=()",
+      "x-frame-options": "",
+      "cf-mitigated": "",
+      "content-type": "text/html",
+      "server": "cloudflare",
+      "location": ""
+    },
+    "redirect_followed": false
+  },
+  "inventory": [
+    {
+      "assetType": "algorithm",
+      "location": "https://914labs.dev:443",
+      "owner": "914 Labs (confirm transport provider responsibility)",
+      "purpose": "Traffic encryption in this measured handshake",
+      "retention": null,
+      "verified": false,
+      "migrationStatus": "Investigating",
+      "name": "Accepted TLS cipher",
+      "algorithm": "ECDHE-ECDSA-CHACHA20-POLY1305",
+      "evidence": "TLSv1.2 verified handshake; exact negotiated value ECDHE-ECDSA-CHACHA20-POLY1305"
+    },
+    {
+      "assetType": "algorithm",
+      "location": "https://914labs.dev:443",
+      "owner": "914 Labs (confirm transport provider responsibility)",
+      "purpose": "Traffic encryption in this measured handshake",
+      "retention": null,
+      "verified": false,
+      "migrationStatus": "Investigating",
+      "name": "Accepted TLS cipher",
+      "algorithm": "TLS_AES_256_GCM_SHA384",
+      "evidence": "TLSv1.3 verified handshake; exact negotiated value TLS_AES_256_GCM_SHA384"
+    },
+    {
+      "assetType": "algorithm",
+      "location": "https://914labs.dev:443",
+      "owner": "914 Labs (confirm transport provider responsibility)",
+      "purpose": "Key exchange in this measured handshake",
+      "retention": null,
+      "verified": false,
+      "migrationStatus": "Investigating",
+      "name": "Accepted key exchange",
+      "algorithm": "X25519MLKEM768",
+      "evidence": "TLSv1.3 verified handshake; exact negotiated value X25519MLKEM768"
+    },
+    {
+      "assetType": "certificate",
+      "location": "https://914labs.dev:443",
+      "owner": "914 Labs (confirm transport provider responsibility)",
+      "purpose": "Classical website authentication; separate from hybrid key exchange",
+      "retention": null,
+      "verified": false,
+      "migrationStatus": "Investigating",
+      "name": "Public TLS certificate authentication",
+      "algorithm": "id-ecPublicKey prime256v1; signature ecdsa-with-SHA256",
+      "evidence": "Verified leaf certificate SHA-256 F8:6B:A9:70:2B:E8:84:07:EE:48:28:29:39:4B:C5:B6:BE:F3:07:AD:82:04:04:99:78:FC:22:6F:C8:15:E8:0C"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Hybrid transport key exchange observed",
+      "priority": "Review",
+      "evidence": "TLS 1.3 negotiated X25519MLKEM768 with certificate verification.",
+      "action": "Preserve compatibility testing and recheck from another network; authentication and application storage require separate evidence."
+    },
+    {
+      "title": "Certificate authentication remains classical",
+      "priority": "Review",
+      "evidence": "id-ecPublicKey prime256v1; ecdsa-with-SHA256",
+      "action": "Track the certificate provider’s post-quantum authentication roadmap. Hybrid key exchange does not change this signature."
+    },
+    {
+      "title": "HSTS not observed",
+      "priority": "Review",
+      "evidence": "Header not present on this one root-path response.",
+      "action": "Confirm the intended application response and policy before changing configuration; this is not an exploit finding."
+    },
+    {
+      "title": "Content security policy observed",
+      "priority": "Review",
+      "evidence": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "action": "Confirm the intended application response and policy before changing configuration; this is not an exploit finding."
+    },
+    {
+      "title": "MIME sniffing protection observed",
+      "priority": "Review",
+      "evidence": "nosniff",
+      "action": "Confirm the intended application response and policy before changing configuration; this is not an exploit finding."
+    }
+  ],
+  "limitations": [
+    "One public IP and one network vantage point on port 443; no claim about every CDN edge, browser or route.",
+    "Only TLS 1.2, TLS 1.3 and one hybrid group were probed; legacy versions, all cipher suites, QUIC and revocation were not tested.",
+    "An unsuccessful or unsupported local probe is inconclusive, not proof the server lacks the feature.",
+    "HTTP headers and a valid certificate do not prove application security. Redirects were not followed.",
+    "Certificate authentication is separate from key exchange. Hybrid transport is not an end-to-end quantum-safety certification.",
+    "Application source, storage encryption, backups, internal services, data retention and supplier readiness remain unassessed."
+  ],
+  "errors": [],
+  "conclusion": "Hybrid transport key exchange observed; full application readiness remains unknown."
+}

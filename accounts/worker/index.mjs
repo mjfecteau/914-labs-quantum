@@ -28,7 +28,8 @@ export async function handle(request,env){
  }
  if(path.startsWith('/api/'))throw new HttpError('Not found.',404);
  if(!['GET','HEAD'].includes(request.method))throw new HttpError('Method not allowed.',405);
- if(path.startsWith('/account-assets/')||['/bootstrap.min.css','/favicon.svg'].includes(path))return env.ASSETS.fetch(request);
+ if(path==='/reports/914labs-dev.json'){const asset=await env.ASSETS.fetch(request);const headers=new Headers(asset.headers);if(asset.ok)headers.set('Content-Type','application/json; charset=utf-8');return new Response(asset.body,{status:asset.status,headers});}
+ if(['/reports/914labs-dev.html','/reports/914labs-dev'].includes(path)||path.startsWith('/account-assets/')||['/bootstrap.min.css','/favicon.svg'].includes(path))return env.ASSETS.fetch(request);
  if(!['/','/admin','/enroll','/accounts'].includes(path))throw new HttpError('Page not found.',404);
  return env.ASSETS.fetch(new Request(url.origin+'/index.html',{method:request.method,headers:request.headers}));
 }
