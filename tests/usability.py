@@ -1,6 +1,7 @@
 """Public-tool browser regression checks; uses synthetic/public examples only."""
 import json, os, pathlib, unittest, re
 from playwright.sync_api import sync_playwright, expect
+from urllib.parse import urlsplit
 BASE=os.environ.get('QUANTUM_TEST_URL','http://127.0.0.1:9165').rstrip('/')
 OUT=pathlib.Path(os.environ.get('QUANTUM_TEST_OUTPUT','../usability-results')).resolve()
 class ToolUsability(unittest.TestCase):
@@ -13,12 +14,19 @@ class ToolUsability(unittest.TestCase):
   cls.browser.close();cls.play.stop()
  def run_flow(self,width):
   context=self.browser.new_context(viewport={'width':width,'height':844},accept_downloads=True)
-  page=context.new_page();page.set_default_timeout(12000);writes=[];errors=[]
-  page.on('request',lambda r:writes.append(r.url) if r.method in ('POST','PUT','PATCH','DELETE') else None)
+  page=context.new_page();page.set_default_timeout(12000);writes=[];hosting_writes=[];errors=[]
+  def observe_request(request):
+   if request.method not in ('POST','PUT','PATCH','DELETE'):return
+   url=urlsplit(request.url)
+   if url.netloc==urlsplit(BASE).netloc and url.path.startswith('/cdn-cgi/challenge-platform/'):
+    hosting_writes.append('hosting challenge')
+   else:writes.append(request.url)
+  page.on('request',observe_request)
   page.on('pageerror',lambda e:errors.append(str(e)))
   try:
    page.goto(BASE+'/tools',wait_until='networkidle')
    expect(page.get_by_role('heading',name='Choose a tool. Try an example.',exact=True)).to_be_visible()
+   expect(page.get_by_role('link',name='Developed by 914 Labs',exact=True)).to_be_visible()
    colors=page.locator('.public-header .nav-button').evaluate('(el)=>({text:getComputedStyle(el).color,background:getComputedStyle(el).backgroundColor})')
    def luminance(rgb):
     values=[int(n)/255 for n in re.findall(r'\d+',rgb)[:3]]
@@ -56,7 +64,8 @@ class ToolUsability(unittest.TestCase):
    sample.fill('A message for the post-quantum world.')
    page.screenshot(path=str(OUT/('tools-'+str(width)+'.png')),full_page=True)
    self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'),width,'Horizontal overflow on tool page')
-   self.assertFalse(errors,errors);self.assertFalse(writes,'Browser-only inputs must not issue write requests')
+   self.assertFalse(errors,errors);self.assertFalse(writes,'The public tools must not submit data or create records')
+   (OUT/('network-scope-'+str(width)+'.json')).write_text(json.dumps({'app_write_requests':len(writes),'hosting_challenge_requests':len(hosting_writes),'browser_errors':len(errors)},indent=2))
   finally:context.close()
  def test_desktop_flow(self):self.run_flow(1280)
  def test_phone_flow(self):self.run_flow(390)
